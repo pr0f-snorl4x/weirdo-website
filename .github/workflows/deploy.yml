@@ -59,7 +59,7 @@ jobs:
           script_stop: true
           script: |
             set -euo pipefail
-            cd /opt/weirdo-website.dev
+            cd /opt/weirdo-website
             git fetch origin main
             git reset --hard origin/main
             docker compose up -d --build
