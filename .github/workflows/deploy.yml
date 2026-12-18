@@ -31,7 +31,7 @@ jobs:
       - name: Build Docker image locally for scanning
         run: docker build -t weirdo-website:scan .
 
-      - name: Scan image for CRITICAL/HIGH vulnerabilities (Trivy)
+      - name: Scan image for CRITICAL vulnerabilities (Trivy)
         uses: aquasecurity/trivy-action@6e7b7d1fd3e4fef0c5fa8cce1229c54b2c9bd0d8 # v0.28.0
         with:
           image-ref: weirdo-website:scan
@@ -48,7 +48,7 @@ jobs:
     environment: production
     steps:
       - name: Deploy over SSH
-        uses: appleboy/ssh-action@18523d893b4764c69a870826c31f925b8509a29f # v1.2.0
+        uses: appleboy/ssh-action@v1.2.0 # v1.2.0
         with:
           host: ${{ secrets.DROPLET_HOST }}
           username: ${{ secrets.DROPLET_USER }}
