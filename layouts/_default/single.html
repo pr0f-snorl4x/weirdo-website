@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <article>
+    <h1>&gt; {{ .Title }}</h1>
+    <p class="tagline">DATE: {{ .Date.Format "2006-01-02" }}</p>
+    <div class="box">
+      {{ .Content }}
+    </div>
+    <p><a href="/posts/">&laquo; CD ..</a></p>
+  </article>
+{{ end }}

@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <section class="box">
+    <h2>&gt; WELCOME_</h2>
+    {{ .Content }}
+  </section>
+
+  <section>
+    <h2>&gt; RECENT_TRANSMISSIONS</h2>
+    <ul class="post-list">
+      {{ range first 5 (where .Site.RegularPages "Section" "posts") }}
+        <li>
+          [{{ .Date.Format "1988-01-02" }}] &raquo; <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}

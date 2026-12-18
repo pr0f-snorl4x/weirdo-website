@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <h1>&gt; {{ .Title }}</h1>
+  <ul class="post-list">
+    {{ range .Pages }}
+      <li>
+        [{{ .Date.Format "2006-01-02" }}] &raquo; <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}

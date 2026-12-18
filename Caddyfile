@@ -1,0 +1,5 @@
+compassionate-weirdo.com, www.compassionate-weirdo.com {
+    root * /srv
+    encode gzip
+    file_server
+}
