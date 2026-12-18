@@ -19,11 +19,14 @@ jobs:
     name: Build & Scan Container
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Checkout code (SHA-256 repo)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin main
+          git checkout FETCH_HEAD
 
       - name: Build Docker image locally for scanning
         run: docker build -t weirdo-website:scan .
