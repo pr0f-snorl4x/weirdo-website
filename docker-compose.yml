@@ -1,7 +1,7 @@
 services:
   web:
     build: .
-    container_name: mac-n-say-jeez
+    container_name: compassionate-weirdo
     restart: unless-stopped
     ports:
       - "80:80"
